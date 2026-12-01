@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
-  Code2, Database, BrainCircuit, ShoppingBag, House, Layers3, Terminal, Smartphone, GitBranch,
+  Code2, Database, BrainCircuit, ShoppingBag, House, Newspaper, Layers3, Terminal, Smartphone, GitBranch,
   ExternalLink, ChevronRight, Award, BadgeCheck, FileCheck2, FileText, Download, Sparkles
 } from 'lucide-react'
 import roqeebPhoto from './assets/roqeeb.jpg'
@@ -12,6 +12,7 @@ import ecommerceScreenshot from './assets/ecommerce-screenshot.jpg'
 import ribraScreenshot from './assets/ribra-screenshot.jpg'
 import roggaScreenshot from './assets/rogga-screenshot.jpg'
 import povertyWealthScreens from './assets/poverty-wealth-app.jpg'
+import bloggifyScreenshot from './assets/bloggify-screenshot.jpg'
 
 const githubUrl = 'https://github.com/Roqeeb-lanre'
 const linkedinUrl = 'https://www.linkedin.com/in/roqeeb-ojetola'
@@ -24,7 +25,7 @@ const skills = [
   { title: 'Database', icon: Database, items: ['MongoDB', 'Database design'] },
   { title: 'AI & Machine Learning', icon: BrainCircuit, items: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Classification', 'Model evaluation', 'ONNX', 'LLM APIs (Gemini)', 'Embeddings & vector search'] },
   { title: 'Mobile', icon: Smartphone, items: ['Flutter', 'Dart'] },
-  { title: 'Tools', icon: GitBranch, items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Vercel', 'Render', 'Cloudinary'] },
+  { title: 'Tools', icon: GitBranch, items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Vercel', 'Netlify', 'Render', 'Cloudinary'] },
 ]
 
 const projects = [
@@ -75,13 +76,29 @@ const projects = [
   },
   {
     number: '04',
+    type: 'FULL-STACK MERN',
+    title: 'Bloggify: Blog Platform with Role-Based Dashboards',
+    description: 'A blogging platform where readers browse and save articles, authors write, edit and publish posts with drafts and a live preview, and admins manage users and content. Each role gets its own dashboard: authors see views and saves per article, and admins see site-wide stats, users by role and the most-read posts.',
+    status: 'Live',
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Tailwind CSS', 'Nodemailer'],
+    icon: Newspaper,
+    tone: 'cyan',
+    image: bloggifyScreenshot,
+    imageAlt: 'Bloggify home page with the headline "Ideas. Stories. Perspectives." and a row of the latest posts',
+    demoUrl: 'https://simple-blog-client.netlify.app',
+    repoUrl: 'https://github.com/Roqeeb-lanre/simple-blog-client',
+    apiRepoUrl: 'https://github.com/Roqeeb-lanre/simple-blog-server',
+    note: 'Highlights: JWT auth with reader/author/admin roles enforced on the API, password reset by email, view counting and per-article save counts, drafts hidden from the public, and an admin guard that stops admins locking themselves out. Frontend on Netlify, API on Render, data on MongoDB Atlas.',
+  },
+  {
+    number: '05',
     type: 'AI / MACHINE LEARNING',
     title: 'Poverty & Wealth Prediction',
     description: 'Final year research project and Flutter app that predicts socioeconomic status (Low, Medium, High) in Nigeria from mobile-phone metadata. Five models were compared, and Random Forest gave the most stable results.',
     status: 'Academic project',
     stack: ['Python', 'Scikit-learn', 'Random Forest', 'Flutter', 'ONNX'],
     icon: BrainCircuit,
-    tone: 'cyan',
+    tone: 'violet',
     image: povertyWealthScreens,
     imageAlt: 'Three screens from the Poverty vs Wealth app: a High prediction result, a Low prediction result and the prediction history',
     repoUrl: 'https://github.com/Roqeeb-lanre/poverty-vs-wealth-prediction',
@@ -146,6 +163,11 @@ function ProjectCard({ project, total }) {
             {project.repoUrl && (
               <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition hover:border-white/40">
                 <Github size={16} /> Source code
+              </a>
+            )}
+            {project.apiRepoUrl && (
+              <a href={project.apiRepoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold transition hover:border-white/40">
+                <Github size={16} /> API code
               </a>
             )}
             {project.reportUrl && (
