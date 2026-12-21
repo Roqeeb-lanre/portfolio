@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
   Code2, Database, BrainCircuit, ShoppingBag, House, Newspaper, Layers3, Terminal, Smartphone, GitBranch,
-  ExternalLink, ChevronRight, Award, BadgeCheck, FileCheck2, FileText, Download, Sparkles
+  ExternalLink, ChevronRight, Award, BadgeCheck, FileCheck2, FileText, Download, Sparkles, Film
 } from 'lucide-react'
 import roqeebPhoto from './assets/roqeeb.jpg'
 import cpnCertificate from './assets/cpn-registration.jpg'
@@ -13,6 +13,7 @@ import ribraScreenshot from './assets/ribra-screenshot.jpg'
 import roggaScreenshot from './assets/rogga-screenshot.jpg'
 import povertyWealthScreens from './assets/poverty-wealth-app.jpg'
 import bloggifyScreenshot from './assets/bloggify-screenshot.jpg'
+import mediacheckScreenshot from './assets/mediacheck-screenshot.jpg'
 
 const githubUrl = 'https://github.com/Roqeeb-lanre'
 const linkedinUrl = 'https://www.linkedin.com/in/roqeeb-ojetola'
@@ -25,7 +26,7 @@ const skills = [
   { title: 'Database', icon: Database, items: ['MongoDB', 'Database design'] },
   { title: 'AI & Machine Learning', icon: BrainCircuit, items: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Classification', 'Model evaluation', 'ONNX', 'LLM APIs (Gemini)', 'Embeddings & vector search'] },
   { title: 'Mobile', icon: Smartphone, items: ['Flutter', 'Dart'] },
-  { title: 'Tools', icon: GitBranch, items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Vercel', 'Netlify', 'Render', 'Cloudinary'] },
+  { title: 'Tools', icon: GitBranch, items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Vercel', 'Netlify', 'Render', 'Cloudinary', 'FFmpeg', 'pytest'] },
 ]
 
 const projects = [
@@ -92,13 +93,27 @@ const projects = [
   },
   {
     number: '05',
+    type: 'PYTHON · MEDIA TOOLING',
+    title: 'mediacheck: Automated Audio & Video Quality Checks',
+    description: 'A Python command-line tool that checks audio and video files against a JSON spec. It validates codec, resolution, frame rate, pixel format and sample rate, and uses FFmpeg to detect black frames, silence, loudness (EBU R128) and true peak. Results come out as PASS or FAIL for every rule, in the terminal, as JSON or as a shareable HTML report.',
+    status: 'Open source',
+    stack: ['Python', 'FFmpeg', 'ffprobe', 'pytest', 'GitHub Actions'],
+    icon: Film,
+    tone: 'violet',
+    image: mediacheckScreenshot,
+    imageAlt: 'mediacheck HTML report: one video fails the black-frame and silence checks, another passes all checks',
+    repoUrl: 'https://github.com/Roqeeb-lanre/mediacheck',
+    note: 'Highlights: exit codes so pipelines can block bad files automatically, 17 pytest tests that generate their own media with FFmpeg and run in CI on every push, and a pixel-format check added after finding a file that passed every other check but would not play on most devices.',
+  },
+  {
+    number: '06',
     type: 'AI / MACHINE LEARNING',
     title: 'Poverty & Wealth Prediction',
     description: 'Final year research project and Flutter app that predicts socioeconomic status (Low, Medium, High) in Nigeria from mobile-phone metadata. Five models were compared, and Random Forest gave the most stable results.',
     status: 'Academic project',
     stack: ['Python', 'Scikit-learn', 'Random Forest', 'Flutter', 'ONNX'],
     icon: BrainCircuit,
-    tone: 'violet',
+    tone: 'cyan',
     image: povertyWealthScreens,
     imageAlt: 'Three screens from the Poverty vs Wealth app: a High prediction result, a Low prediction result and the prediction history',
     repoUrl: 'https://github.com/Roqeeb-lanre/poverty-vs-wealth-prediction',
